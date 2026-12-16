@@ -37,7 +37,21 @@ public class PetriTests {
                         && bad.getEnergy() == 50 && bad.getSize() == 1.0);
         check("invalid setName and setSize rejected", !bad.setName("   ") && !bad.setSize(15.0) && !bad.setSize(Double.NaN));
         check("dead microbe cannot eat and dish rejects null", !edge.eat(10) && !new PetriDish("D", 2).add(null));
-
+        PetriDish testDish = new PetriDish("Test Dish", 5);
+        Microbe alive1 = new Microbe("Alive1", "E.coli", 50, 1.0);
+        Microbe dead = new Microbe("Dead", "E.coli", 0, 1.0);
+        Microbe alive2 = new Microbe("Alive2", "Bacillus", 60, 1.0);
+        dead.live();
+        testDish.add(alive1);
+        testDish.add(dead);
+        testDish.add(alive2);
+        int removed = testDish.removeDead();
+        check("removeDead removes dead microbes",
+                removed == 1
+                        && testDish.countAlive() == 2
+                        && testDish.get(0) == alive1
+                        && testDish.get(1) == alive2
+                        && testDish.get(2) == null);
         System.out.println("Passed: " + passed + ", Failed: " + failed);
     }
 }
