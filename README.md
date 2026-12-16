@@ -22,10 +22,12 @@ java -cp out PetriTests
 ## 3. Screenshots
 
 ### Main Output
-[C:\Users\EnLike\IdeaProjects\untitled\docs\screenshots\main.png](jetbrains://idea/navigate/reference?project=untitled&path=docs%2Fscreenshots%2Fmain.png)
+
+![Main Output](docs/screenshots/main.png)
 
 ### PetriTests Output
-[docs/screenshots/tests.png](jetbrains://idea/navigate/reference?project=untitled&path=docs%2Fscreenshots%2Ftests.png)
+
+![PetriTests Output](docs/screenshots/tests.png)
 
 ## 4. Reflection
 **Why is there no setter for species, energy and generation?**
